@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Спортивна База Даних | Аналітика для керівників</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="luxury-theme">
+
+    <div class="luxury-layout">
+        <aside class="sidebar">
+            <nav class="side-nav">
+                <div class="nav-label">Головне меню</div>
+
+                <button class="side-item active" onclick="switchTab('teams')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Дашборд
+                </button>
+
+                <button class="side-item" onclick="switchTab('players')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Гравці
+                </button>
+
+                <button class="side-item" onclick="switchTab('matches')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Матч-центр
+                </button>
+            </nav>
+
+            <div class="sidebar-footer" style="display: none;">
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="content-header">
+                <div class="header-titles">
+                    <h1>Управління спортивними операціями</h1>
+                    <p>Єдина платформа для моніторингу команд, аналітики гравців та розкладу матчів.</p>
+                </div>
+            </header>
+
+            <div id="section-teams" class="tab-content">
+                <div class="admin-panel luxury-card">
+                    <div class="panel-header-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <h3>Реєстрація нового клубу</h3>
+                    </div>
+                    <div class="admin-form-group">
+                        <input type="text" id="new-team-name" placeholder="Офіційна назва клубу">
+                        <input type="text" id="new-team-city" placeholder="Місто">
+                        <input type="number" id="new-team-year" placeholder="Рік заснування">
+                    </div>
+                    <div class="admin-form-group">
+                        <input type="text" id="new-team-stadium" placeholder="Домашня арена">
+                        <input type="text" id="new-team-coach" placeholder="Головний тренер">
+                        <button class="btn-gold" onclick="createNewTeam()">Підключити клуб</button>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h2>Активні спортивні організації</h2>
+                </div>
+                <div id="teams-container" class="luxury-grid">
+                    </div>
+            </div>
+
+            <div id="section-players" class="tab-content" style="display: none;">
+                <div id="top-scorers-container" class="stat-widgets-grid" style="margin-bottom: 5rem;">
+                    </div>
+
+                <div class="admin-panel luxury-card">
+                    <div class="panel-header-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle><path d="M12 8v8M8 12h8"></path>
+                        </svg>
+                        <h3>Підписання контракту з гравцем</h3>
+                    </div>
+                    <div class="admin-form-group">
+                        <input type="text" id="new-player-name" placeholder="Повне ім'я гравця" style="flex: 2;">
+                        <select id="new-player-team" style="flex: 1.5;"></select>
+                        <select id="new-player-position" style="flex: 1;">
+                            <option value="Воротар">Воротар</option>
+                            <option value="Захисник">Захисник</option>
+                            <option value="Півзахисник">Півзахисник</option>
+                            <option value="Нападник">Нападник</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <input type="number" id="new-player-number" placeholder="Ігровий № (1-99)" style="flex: 0.5;">
+                        <input type="text" id="new-player-skills" placeholder="Навички (через кому)" style="flex: 3;">
+                        <button class="btn-gold" onclick="createNewPlayer()" style="flex: 1.2;">Зарахувати у склад</button>
+                    </div>
+                </div>
+
+                <div class="luxury-table-container">
+                    <div class="table-controls">
+                        <h2>Реєстр професійних атлетів</h2>
+                        <select id="position-filter" class="minimal-select">
+                            <option value="Всі">Всі позиції</option>
+                            <option value="Воротар">Воротарі</option>
+                            <option value="Захисник">Захисники</option>
+                            <option value="Півзахисник">Півзахисники</option>
+                            <option value="Нападник">Нападники</option>
+                        </select>
+                    </div>
+                    <table class="luxury-table">
+                        <thead>
+                            <tr>
+                                <th>Профіль гравця</th>
+                                <th>Позиція</th>
+                                <th>Матчі</th>
+                                <th>Голи</th>
+                                <th>Асисти</th>
+                                <th>Картки</th>
+                                <th style="text-align: right; padding-right: 2rem;">Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="players-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="section-matches" class="tab-content" style="display: none;">
+                <div class="admin-panel luxury-card">
+                    <div class="panel-header-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <h3>Планування офіційної зустрічі</h3>
+                    </div>
+                    <div class="admin-form-group">
+                        <select id="match-home-team" style="flex: 1;"></select>
+                        <div class="vs-divider-text">ПРОТИ</div>
+                        <select id="match-away-team" style="flex: 1;"></select>
+                        <input type="datetime-local" id="match-date" style="flex: 1.2;">
+                        <button class="btn-gold" onclick="createNewMatch()">Створити подію</button>
+                    </div>
+                </div>
+
+                <div class="section-title-wrap">
+                    <h2>Календар турніру</h2>
+                </div>
+                <div id="matches-grid" class="match-widgets-grid">
+                    </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="event-modal-overlay" class="modal-overlay">
+        <div class="modal-card">
+            <h3>Фіксація події матчу</h3>
+
+            <div class="modal-form-group">
+                <select id="modal-event-type">
+                    <option value="goal">Гол</option>
+                    <option value="assist">Гольова передача</option>
+                    <option value="yellow_card">Жовта картка</option>
+                </select>
+
+                <select id="modal-player-id">
+                    </select>
+
+                <input type="number" id="modal-minute" placeholder="Хвилина події (1-120)">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-minimal" onclick="closeMatchEventModal()">Скасувати</button>
+                <button class="btn-gold" style="min-width: auto; padding: 0.8rem 1.5rem;" onclick="submitMatchEvent()">Зберегти протокол</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+</html>
